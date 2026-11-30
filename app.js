@@ -514,6 +514,7 @@ function viewHome() {
       ${p1 ? qs(`href="#/paper/${p1.paper_id}"`, 'file', 'neutral', 'Latest Paper 1', `${esc(paperWhen(p1))} · ${p1.questions.length} questions`) : ''}
       ${ph ? qs(`href="#/paper/${ph.paper_id}"`, 'book', 'neutral', 'Latest Philosophy', `${esc(paperWhen(ph))} · ${ph.questions.length} questions`) : ''}
       ${qs('href="#/practice"', 'target', 'green', 'Custom practice', 'Pick units, years and question types, or search a topic')}
+      ${qs('href="#/learn"', 'book', 'blue', 'Learn Paper 1, unit by unit', 'Every Paper 1 unit as short lessons: pictures to play with, NTA-style worked patterns, reasoning line by line')}
       ${wrongN ? qs('href="#/review"', 'rotate', 'red', `Revisit mistakes (${wrongN})`, 'Questions you got wrong last time') : ''}
     </div>
     ${last.length ? `<div class="section-head"><h2>Recent exams</h2><span class="spacer"></span><a href="#/stats">All history</a></div><div class="card tablecard">${historyTable(last)}</div>` : ''}
@@ -1122,6 +1123,7 @@ function render() {
     case 'review': return viewReview();
     case 'stats': return viewStats();
     case 'attempt': return viewAttempt(arg);
+    case 'learn': return typeof viewLearn === 'function' ? viewLearn(location.hash.split('/').slice(2).map(decodeURIComponent)) : viewHome();
     default: return viewHome();
   }
 }
