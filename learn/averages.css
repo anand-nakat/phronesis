@@ -1,0 +1,63 @@
+/* Learn chapter: Averages (widgets avgbal, avgjoin, avgmix) */
+
+/* avgbal: bars and a line */
+.ln-avg-plot { margin-top: .9rem; padding-top: 1.3rem; }
+.ln-avg-plot .area { position: relative; height: 170px; border-bottom: 2px solid var(--line-strong); }
+.ln-avg-plot .cols, .ln-avg-plot .labs { display: flex; gap: 8px; justify-content: space-around; padding-right: 46px; }
+.ln-avg-plot .cols { height: 100%; }
+.ln-avg-plot .c, .ln-avg-plot .labs > div { flex: 1 1 0; min-width: 0; max-width: 60px; }
+.ln-avg-plot .c { position: relative; }
+.ln-avg-plot .f { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sel); border-radius: 8px 8px 0 0; transition: height .25s; }
+.ln-avg-plot .d { position: absolute; left: 0; right: 0; transition: bottom .2s, height .2s; }
+.ln-avg-plot .d.up { background: var(--accent); border-radius: 8px 8px 0 0; }
+.ln-avg-plot .d.dn { background: var(--bad-soft); border: 2px dashed var(--bad); border-bottom: 0; }
+.ln-avg-plot .dv { position: absolute; left: 50%; transform: translate(-50%, -3px); font-size: .74rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; transition: bottom .2s; }
+.ln-avg-plot .dv.up { color: var(--accent-ink); }
+.ln-avg-plot .dv.dn { color: var(--bad-ink); }
+.ln-avg-line { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--ink); z-index: 2; transition: bottom .2s; }
+.ln-avg-line span { position: absolute; right: 0; bottom: 3px; font-size: .74rem; font-weight: 800; color: var(--ink); background: var(--raised); padding: 0 .2rem; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.ln-avg-plot .labs { margin-top: .35rem; }
+.ln-avg-plot .labs > div { text-align: center; line-height: 1.25; }
+.ln-avg-plot .labs b { display: block; font-size: .8rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ln-avg-plot .labs span { display: block; font-size: .7rem; color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-vis .ln-seg + .ln-avg-plot { margin-top: .5rem; }
+
+/* avgjoin and avgmix: SVG pictures */
+.ln-avg-join, .ln-avg-mix { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
+.ln-avg-join text, .ln-avg-mix text { font: 600 13px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--muted); }
+.ln-avg-join text.v, .ln-avg-mix text.v { fill: var(--ink); font-weight: 800; font-size: 14px; }
+.ln-avg-join text.sm, .ln-avg-mix text.sm { font-size: 11px; }
+.ln-avg-join text.ln { font-size: 12px; }
+.ln-avg-join text.nw { fill: var(--ink); font-weight: 800; }
+.ln-avg-join text.gn, .ln-avg-join text.ls { fill: var(--accent-ink); font-weight: 800; font-size: 12px; }
+.ln-avg-join text.ls { fill: var(--bad-ink); }
+.ln-avg-join text.v.in { fill: #fff; }
+.ln-avg-join .grp { fill: color-mix(in srgb, var(--sel) 22%, transparent); stroke: var(--sel); stroke-width: 1.5; }
+.ln-avg-join .mem { fill: var(--sel); }
+.ln-avg-join .extra, .ln-avg-join .gain { fill: var(--accent); }
+.ln-avg-join .loss { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ln-avg-join .out { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ln-avg-join .old { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ln-avg-join .new { stroke: var(--ink); stroke-width: 2; }
+.ln-avg-join .base { stroke: var(--line-strong); stroke-width: 2; }
+.ln-avg-lab { display: block; margin-top: .6rem; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-avg-lab b { color: var(--ink); margin-left: .2rem; }
+
+.ln-avg-mix { margin-top: .2rem; }
+.ln-avg-mix .g1 { fill: var(--sel); }
+.ln-avg-mix .g2 { fill: var(--warn); }
+.ln-avg-mix text.in { fill: #fff; font-weight: 800; font-size: 14px; }
+.ln-avg-mix .beam { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.ln-avg-mix .ful { fill: var(--accent); }
+.ln-avg-mix text.m { fill: var(--accent-ink); font-weight: 800; font-size: 14px; }
+.ln-avg-mix .plain { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 3 3; }
+
+@media (max-width: 720px) {
+  .ln-avg-plot .cols, .ln-avg-plot .labs { gap: 4px; padding-right: 42px; }
+  .ln-avg-plot .labs b { font-size: .72rem; }
+  .ln-avg-plot .dv { font-size: .68rem; }
+  .ln-avg-join text, .ln-avg-mix text { font-size: 14px; }
+  .ln-avg-join text.v, .ln-avg-mix text.v, .ln-avg-mix text.in, .ln-avg-mix text.m { font-size: 16px; }
+  .ln-avg-join text.sm, .ln-avg-mix text.sm { font-size: 12px; }
+  .ln-avg-join text.ln, .ln-avg-join text.gn, .ln-avg-join text.ls { font-size: 13px; }
+}

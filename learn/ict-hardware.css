@@ -1,0 +1,26 @@
+/* Learn chapter: Hardware, memory and number systems (widget ln-ib-: ictBase, place values in bases 2, 4, 8, 16) */
+.ln-ib { display: grid; gap: .8rem; min-width: 0; }
+.ln-ib-top { display: flex; align-items: center; gap: .6rem; justify-self: start; }
+.ln-ib-top > span { font-size: .86rem; font-weight: 700; color: var(--muted); }
+.ln-ib-top .ln-seg button { min-width: 2.6rem; }
+.ln-ib-row { display: flex; align-items: stretch; justify-content: center; gap: 4px; min-width: 0; }
+.ln-ib-c { flex: 1 1 0; min-width: 0; max-width: 54px; display: grid; gap: .15rem; justify-items: center; padding: .45rem 0 .35rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; cursor: pointer; }
+.ln-ib-c b { font-size: 1.25rem; font-weight: 800; color: var(--faint); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ln-ib-c small { font-size: .66rem; font-weight: 700; white-space: nowrap; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ln-ib-c.nz { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.ln-ib-c.nz b { color: var(--accent-ink); }
+.ln-ib-c.fr { border-style: dashed; }
+.ln-ib-c:focus-visible { outline: 2px solid var(--sel); outline-offset: 1px; }
+.ln-ib-pt { align-self: center; font-size: 1.5rem; font-weight: 800; color: var(--ink); padding: 0 1px; }
+.ln-ib .ln-formula { margin-top: 0; overflow-wrap: anywhere; }
+.ln-ib-same { display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; }
+.ln-ib-same .ln-chip { white-space: normal; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ln-ib-same .ln-chip.on { background: var(--sel-soft); color: var(--sel); border-color: transparent; }
+.ln-ib .ln-res { margin-top: 0; }
+@media (max-width: 520px) {
+  .ln-ib-row { gap: 2px; }
+  .ln-ib-c { padding: .4rem 0 .3rem; border-radius: 8px; }
+  .ln-ib-c b { font-size: 1.05rem; }
+  .ln-ib-c small { font-size: .56rem; }
+  .ln-ib-pt { font-size: 1.2rem; }
+}

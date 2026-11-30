@@ -1,0 +1,55 @@
+/* Learn chapter: Time, speed and distance (widgets sdTrack, sdTrain, sdTrip) */
+.ln-sd { display: grid; gap: .7rem; min-width: 0; }
+.ln-sd > .ln-seg { justify-self: start; }
+.ln-sd-svg { width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.ln-sd-svg text { font: 600 11.5px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--muted); }
+.ln-sd-svg text.ink { fill: var(--ink); font-weight: 800; }
+.ln-sd-svg text.on { fill: #fff; font-weight: 800; }
+.ln-sd-svg text.ac { fill: var(--accent-ink); font-weight: 800; }
+.ln-sd-svg text.se { fill: var(--sel); font-weight: 800; }
+.ln-sd-svg text.wa { fill: var(--warn-ink); font-weight: 800; }
+.ln-sd-svg .lane { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+.ln-sd-svg .ruler { stroke: var(--line-strong); stroke-width: 1.5; }
+.ln-sd-svg .tick { stroke: var(--line-strong); stroke-width: 1.2; }
+.ln-sd-svg .hr { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+.ln-sd-svg .goA { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+.ln-sd-svg .goB { stroke: var(--sel); stroke-width: 6; stroke-linecap: round; }
+.ln-sd-svg .mA { fill: var(--accent); }
+.ln-sd-svg .mB { fill: var(--sel); }
+.ln-sd-svg .gap { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 5 4; }
+.ln-sd-svg .gapEnd { stroke: var(--warn); stroke-width: 2; }
+.ln-sd-svg .river { fill: var(--sel-soft); }
+.ln-sd-svg .flow { fill: none; stroke: var(--sel); stroke-width: 1.6; opacity: .45; stroke-linecap: round; stroke-linejoin: round; }
+.ln-sd-svg .boat { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+.ln-sd-svg .start { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .6; }
+.ln-sd-svg .rail { stroke: var(--line-strong); stroke-width: 2; }
+.ln-sd-svg .plat { fill: var(--line-2); stroke: var(--line-strong); stroke-width: 1.2; }
+.ln-sd-svg .pole { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.ln-sd-svg .trA { fill: var(--sel); }
+.ln-sd-svg .trB { fill: var(--warn); }
+.ln-sd-svg .nose { fill: var(--ink); opacity: .35; }
+.ln-sd-svg .path { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.ln-sd-svg .goal { stroke: var(--accent-ink); stroke-width: 2; stroke-dasharray: 4 3; }
+.ln-sd-svg .axis { stroke: var(--line-strong); stroke-width: 1.5; }
+.ln-sd-svg .leg1 { fill: color-mix(in srgb, var(--accent) 28%, transparent); stroke: var(--accent); stroke-width: 2; }
+.ln-sd-svg .leg2 { fill: color-mix(in srgb, var(--sel) 24%, transparent); stroke: var(--sel); stroke-width: 2; }
+.ln-sd-svg .avg { stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 7 4; }
+.ln-sd-svg .mean { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.ln-sd-ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .2rem 1rem; }
+.ln-sd-ctl label { display: block; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-sd-ctl label b { color: var(--ink); margin-left: .3rem; font-variant-numeric: tabular-nums; }
+.ln-sd-ctl .ln-slider { margin: .35rem 0 .1rem; }
+.ln-sd .ln-res, .ln-sd .ln-formula { margin: 0; }
+.ln-sd-cap { margin: 0; font-size: .84rem; color: var(--muted); font-weight: 600; }
+.ln-sd-arrows { display: grid; gap: .45rem; }
+.ln-sd-arrows .r { display: grid; grid-template-columns: 96px minmax(0, 1fr) 84px; gap: .6rem; align-items: center; font-size: .84rem; font-weight: 600; color: var(--muted); }
+.ln-sd-arrows .r b { color: var(--ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ln-sd-arrows .t { position: relative; height: 16px; border-radius: 99px; background: var(--line-2); }
+.ln-sd-arrows .t::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--line-strong); }
+.ln-sd-arrows .f { position: absolute; top: 3px; bottom: 3px; border-radius: 99px; transition: all .2s; }
+.ln-sd-arrows .f.a { background: var(--accent); }
+.ln-sd-arrows .f.s { background: var(--sel); }
+.ln-sd-arrows .f.g { background: var(--ink); }
+@media (max-width: 720px) {
+  .ln-sd-arrows .r { grid-template-columns: 82px minmax(0, 1fr) 74px; font-size: .78rem; gap: .45rem; }
+}

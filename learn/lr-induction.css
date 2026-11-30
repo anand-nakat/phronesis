@@ -1,0 +1,40 @@
+/* Learn chapter: Induction, analogy and Venn diagrams (widgets ln-lv-: lrProp, lrVenn) */
+.ln-lv { display: grid; gap: .7rem; min-width: 0; }
+.ln-lv > .ln-seg { justify-self: start; }
+.ln-lv-arg { display: grid; gap: .15rem; padding: .6rem .85rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-weight: 600; color: var(--text); line-height: 1.5; font-size: .94rem; }
+.ln-lv-arg .c { border-top: 1px solid var(--line); margin-top: .25rem; padding-top: .3rem; color: var(--ink); }
+.ln-lv-pic { width: 100%; max-width: 380px; margin: 0 auto; }
+.ln-lv-pic.sm { max-width: 320px; }
+.ln-lv-svg { display: block; width: 100%; height: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ln-lv-svg .u { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.5; }
+.ln-lv-svg .c { fill: none; stroke-width: 2.4; }
+.ln-lv-svg .c0 { stroke: var(--sel); }
+.ln-lv-svg .c1 { stroke: var(--warn); }
+.ln-lv-svg .c2 { stroke: var(--accent); }
+.ln-lv-svg .hb { fill: color-mix(in srgb, var(--ink) 16%, transparent); }
+.ln-lv-svg .hl { stroke: color-mix(in srgb, var(--ink) 60%, transparent); stroke-width: 2; }
+.ln-lv-svg .tg { fill: color-mix(in srgb, var(--mark) 32%, transparent); }
+.ln-lv-svg .pk { fill: color-mix(in srgb, var(--sel) 20%, transparent); }
+.ln-lv-svg .xm { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.ln-lv-svg text.t { font: 800 13px 'Plus Jakarta Sans', system-ui, sans-serif; }
+.ln-lv-svg text.t0 { fill: var(--sel); }
+.ln-lv-svg text.t1 { fill: var(--warn-ink); }
+.ln-lv-svg text.t2 { fill: var(--accent-ink); }
+.ln-lv .ln-formula { margin-top: 0; }
+.ln-lv .ln-res { margin-top: 0; }
+.ln-lv-ov { text-decoration: overline; }
+.ln-lv-tap { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+.ln-lv-key { display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.ln-lv-key i { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; margin-right: .3rem; border: 1px solid var(--line); }
+.ln-lv-key i.sh { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 60%, transparent) 0 2px, color-mix(in srgb, var(--ink) 16%, transparent) 2px 5px); }
+.ln-lv-key i.tg { background: color-mix(in srgb, var(--mark) 32%, transparent); }
+.ln-lv-key b { color: var(--ink); margin-right: .25rem; }
+.ln-lv-nav { display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; }
+.ln-lv-nav span { font-size: .84rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ln-lv-nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: .86rem; font-weight: 700; padding: .45rem .9rem; border-radius: 10px; cursor: pointer; }
+.ln-lv-nav button.nx { background: var(--sel-soft); color: var(--sel); border-color: transparent; }
+.ln-lv-nav button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 520px) {
+  .ln-lv-arg { font-size: .88rem; padding: .5rem .7rem; }
+  .ln-lv > .ln-seg button { padding: .4rem .6rem; font-size: .8rem; }
+}

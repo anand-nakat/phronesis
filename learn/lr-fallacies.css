@@ -1,0 +1,32 @@
+/* Learn chapter: Fallacies, language and terms (widget lrNest) */
+
+.ln-nest .sets, .ln-nest .dirs { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+.ln-nest .sets button, .ln-nest .dirs button { border: 1px solid var(--line); background: var(--raised); color: var(--text); border-radius: 9px; padding: .3rem .65rem; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.ln-nest .sets button.on, .ln-nest .dirs button.on { border-color: var(--sel); color: var(--sel); background: var(--sel-soft); }
+.ln-nest .dirs { margin: .9rem 0 .5rem; }
+
+.ln-nest .bx { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: .2rem .45rem .45rem; background: var(--card); }
+.ln-nest .bx .bx { margin-top: .2rem; background: var(--raised); }
+.ln-nest .bx .bx .bx { background: var(--card); }
+.ln-nest .bx .bx .bx .bx { background: var(--raised); }
+.ln-nest .bx.last { padding-bottom: .2rem; }
+.ln-nest .bx.on { border-color: var(--sel); box-shadow: 0 0 0 2px var(--sel-soft); }
+.ln-nest .nm { display: flex; align-items: baseline; gap: .4rem; width: 100%; border: 0; background: none; padding: .25rem .1rem; font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; }
+.ln-nest .bx.on > .nm { color: var(--sel); }
+.ln-nest .nm small { font-size: .72rem; font-weight: 600; color: var(--muted); }
+
+.ln-nest .card { margin-top: .7rem; padding: .7rem .85rem; border-radius: 12px; border: 1px solid var(--line); background: var(--raised); font-size: .92rem; }
+.ln-nest .card p { margin: .3rem 0 0; color: var(--text); }
+.ln-nest .meter { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .6rem; align-items: center; margin-top: .45rem; }
+.ln-nest .meter span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.ln-nest .meter .bar { height: 10px; border-radius: 99px; background: var(--line-2); overflow: hidden; }
+.ln-nest .meter .bar i { display: block; height: 100%; border-radius: 99px; background: var(--sel); }
+.ln-nest .meter .bar.ext i { background: var(--accent); }
+
+.ln-nest .ord { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .88rem; font-weight: 700; color: var(--ink); }
+.ln-nest .ord .ar { color: var(--muted); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .ln-nest .meter { grid-template-columns: 1fr; gap: .2rem; }
+  .ln-nest .bx { padding: .15rem .3rem .35rem; }
+}

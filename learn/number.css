@@ -1,0 +1,109 @@
+/* Learn chapter: Numbers and algebra (widgets ln-nu-: nublocks, nucycle, nubars) */
+.ln-nu-k0 { background: var(--sel); }
+.ln-nu-k1 { background: var(--accent); }
+.ln-nu-k2 { background: var(--warn); }
+.ln-nu-k3 { background: var(--bad); }
+.ln-nu-k4 { background: var(--muted); }
+.ln-nu-one, .ln-nu-bk, .ln-nu-rt, .ln-nu-cy, .ln-nu-sd, .ln-nu-st { display: grid; gap: .8rem; min-width: 0; }
+.ln-nu-bk > .ln-seg, .ln-nu-rt > .ln-seg, .ln-nu-cy > .ln-seg, .ln-nu-sd > .ln-seg { justify-self: start; }
+.ln-nu-one .ln-res, .ln-nu-bk .ln-res, .ln-nu-rt .ln-res, .ln-nu-cy .ln-res, .ln-nu-sd .ln-res, .ln-nu-st .ln-res { margin-top: .1rem; }
+.ln-nu-one .ln-slider { margin: 0; }
+
+/* one number / root: the number and its blocks */
+.ln-nu-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; min-width: 0; }
+.ln-nu-top b { font-size: 1.6rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ln-nu-top .eq { color: var(--muted); font-weight: 700; font-size: .98rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ln-nu-line, .ln-nu-groups { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ln-nu-line i, .ln-nu-groups i, .ln-nu-tab i { min-width: 0; height: 40px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.ln-nu-line i, .ln-nu-groups i { min-width: 40px; padding: 0 .5rem; }
+.ln-nu-pre { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ln-nu-pre button { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: .35rem .7rem; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ln-nu-pre button.on { border-color: var(--sel); background: var(--sel-soft); color: var(--sel); }
+.ln-nu-tests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.ln-nu-tests div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .3rem; padding: .4rem .55rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card); min-width: 0; }
+.ln-nu-tests b { color: var(--ink); font-size: .9rem; }
+.ln-nu-tests svg { width: 16px; height: 16px; }
+.ln-nu-tests span { grid-column: 1 / -1; font-size: .72rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ln-nu-tests .ok { border-color: var(--accent); background: var(--accent-soft); }
+.ln-nu-tests .ok svg { color: var(--accent-ink); }
+.ln-nu-tests .no svg { color: var(--faint); }
+.ln-nu-tests .no b { color: var(--muted); }
+
+/* two or three numbers: aligned block columns */
+.ln-nu-tab { display: grid; gap: 7px 5px; align-items: center; justify-content: start; }
+.ln-nu-tab i { height: 38px; font-size: .86rem; transition: opacity .2s; }
+.ln-nu-tab i.no { background: transparent; border: 1.5px dashed var(--line-strong); }
+.ln-nu-tab i.dim { opacity: .25; }
+.ln-nu-tab i.sh { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+.ln-nu-tab .lb { min-width: 0; padding-right: .3rem; line-height: 1.15; }
+.ln-nu-tab .lb b { display: block; color: var(--ink); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.ln-nu-tab .lb small { display: block; color: var(--muted); font-size: .7rem; font-weight: 600; white-space: nowrap; }
+.ln-nu-tab .lb.tot b { color: var(--accent-ink); font-size: .82rem; letter-spacing: .03em; }
+.ln-nu-tab .lb.tot small { color: var(--ink); font-size: .95rem; font-weight: 800; }
+.ln-nu-tab hr { grid-column: 1 / -1; border: 0; border-top: 2px solid var(--line-strong); margin: .15rem 0; }
+.ln-nu-sls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .2rem 1rem; }
+.ln-nu-sls label { font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-nu-sls b { color: var(--ink); margin-left: .3rem; }
+.ln-nu-sls .ln-slider { margin: .2rem 0 0; }
+
+/* root: groups */
+.ln-nu-groups .grp { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--card); }
+.ln-nu-groups .grp.left { border-style: dashed; border-color: var(--warn); background: var(--warn-soft); }
+
+/* cycle of last digits */
+.ln-nu-cyw { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.ln-nu-cyw .ln-nu-ring { width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto; }
+.ln-nu-cyw .trk { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.ln-nu-cyw .arr { fill: var(--line-strong); }
+.ln-nu-cyw .nd { fill: var(--card); stroke: var(--line-strong); stroke-width: 2; }
+.ln-nu-cyw .nd.on { fill: var(--accent); stroke: var(--accent); }
+.ln-nu-cyw text { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.ln-nu-cyw .dg { font-size: 17px; font-weight: 800; fill: var(--ink); }
+.ln-nu-cyw .dg.on { fill: #fff; }
+.ln-nu-cyw .lb { font-size: 11.5px; font-weight: 700; fill: var(--muted); }
+.ln-nu-cyw .big { font-size: 30px; font-weight: 800; fill: var(--accent-ink); }
+.ln-nu-pw { display: grid; gap: .35rem; min-width: 0; }
+.ln-nu-pw div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .4rem .7rem; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.ln-nu-pw div b { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ln-nu-pw div small { color: var(--muted); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+.ln-nu-pw div.on { border-color: var(--accent); background: var(--accent-soft); }
+.ln-nu-pw p { margin: .1rem 0 0; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.ln-nu-n { display: block; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-nu-n b { color: var(--ink); }
+.ln-nu-n .ln-slider { margin: .25rem 0 0; }
+
+/* sum and gap bars */
+.ln-nu-bars { display: grid; gap: .6rem; }
+.ln-nu-bars .r { display: grid; grid-template-columns: 76px minmax(0, 1fr) 52px; align-items: center; gap: .6rem; }
+.ln-nu-bars .nm { font-size: .86rem; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-nu-bars .r > b { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ln-nu-bars .t { display: flex; gap: 3px; height: 40px; min-width: 0; }
+.ln-nu-bars .t > div { min-width: 0; display: grid; place-items: center; border-radius: 8px; color: #fff; font-weight: 800; font-size: .86rem; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity .2s; }
+.ln-nu-bars .s { background: var(--sel); }
+.ln-nu-bars .g { background: var(--warn); }
+.ln-nu-bars .g.off { background: transparent; border: 2px dashed var(--warn); color: var(--warn-ink); }
+.ln-nu-bars .g.add { background: var(--warn-soft); border: 2px dashed var(--warn); color: var(--warn-ink); }
+.ln-nu-bars .sp { background: transparent; }
+
+/* staircase sums */
+.ln-nu-ser { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ln-nu-cols { display: flex; gap: 3px; height: 170px; align-items: stretch; }
+.ln-nu-cols .c { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ln-nu-cols .c > div { min-height: 0; display: grid; place-items: center; border-radius: 4px; color: #fff; font-size: .68rem; font-weight: 800; overflow: hidden; font-variant-numeric: tabular-nums; }
+.ln-nu-cols .u { opacity: .55; }
+.ln-nu-cols.many { gap: 2px; }
+.ln-nu-cols.many .c { gap: 1px; }
+.ln-nu-cols.many .c > div { border-radius: 2px; }
+.ln-nu-key { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.ln-nu-key span { display: inline-flex; align-items: center; gap: .35rem; }
+.ln-nu-key i { width: 12px; height: 12px; border-radius: 3px; }
+.ln-nu-key i.ln-nu-k0 { opacity: .55; }
+
+@media (max-width: 720px) {
+  .ln-nu-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ln-nu-cyw { grid-template-columns: minmax(0, 1fr); }
+  .ln-nu-cyw .ln-nu-ring { max-width: 240px; }
+  .ln-nu-tab i { height: 34px; font-size: .8rem; border-radius: 7px; }
+  .ln-nu-bars .r { grid-template-columns: 64px minmax(0, 1fr) 46px; gap: .45rem; }
+  .ln-nu-cols { height: 150px; }
+}

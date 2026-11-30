@@ -1,0 +1,66 @@
+/* Learn chapter: Ratio and proportion (widgets ln-ra-) */
+.ln-ra-c0 { background: var(--sel); }
+.ln-ra-c1 { background: var(--accent); }
+.ln-ra-c2 { background: var(--warn); }
+
+/* rshare: blocks in a ratio */
+.ln-ra-strip { display: flex; gap: 8px; align-items: flex-start; }
+.ln-ra-strip .g { min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+.ln-ra-strip .bl { display: flex; gap: 3px; }
+.ln-ra-strip .bl i { flex: 1 1 0; min-width: 0; height: 38px; border-radius: 7px; }
+.ln-ra-strip .g > span { font-size: .74rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ln-ra-strip.many { gap: 5px; }
+.ln-ra-strip.many .bl { gap: 2px; }
+.ln-ra-strip.many .bl i { height: 30px; border-radius: 4px; }
+.ln-ra-rows { display: grid; gap: .5rem; margin-top: 1rem; }
+.ln-ra-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: .65rem; align-items: center; padding: .5rem .75rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.ln-ra-row.ask { border-color: var(--accent); background: var(--accent-soft); }
+.ln-ra-row .sw { width: 14px; height: 14px; border-radius: 4px; }
+.ln-ra-row .nm { min-width: 0; }
+.ln-ra-row .nm b { color: var(--ink); font-size: .92rem; }
+.ln-ra-row .nm span { display: block; font-size: .76rem; color: var(--muted); font-weight: 600; }
+.ln-ra-row .v { text-align: right; font-variant-numeric: tabular-nums; }
+.ln-ra-row .v .bk { display: block; font-size: .74rem; color: var(--muted); font-weight: 600; }
+.ln-ra-row .v b { color: var(--ink); font-size: .98rem; }
+.ln-ra-row .ln-slider { grid-column: 1 / -1; margin: .3rem 0 0; }
+.ln-ra-tot { display: block; margin-top: .9rem; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-ra-tot b { color: var(--ink); margin-left: .3rem; }
+.ln-ra-tot .ln-slider { margin-top: .3rem; }
+
+/* rages: ages on a timeline */
+.ln-ra-ages { display: grid; gap: .7rem; }
+.ln-ra-ag { display: grid; grid-template-columns: 68px minmax(0, 1fr) 40px; align-items: center; gap: .7rem; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.ln-ra-ag .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-ra-ag .t { height: 32px; border-radius: 10px; background: var(--line-2); position: relative; overflow: hidden; }
+.ln-ra-ag .f { position: absolute; inset: 0 auto 0 0; border-radius: 10px; transition: width .2s; }
+.ln-ra-ag .now { position: absolute; top: 3px; bottom: 3px; width: 0; border-left: 2px dashed var(--ink); }
+.ln-ra-ag b { text-align: right; color: var(--ink); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.ln-ra-ages .ln-slider { margin-top: .3rem; }
+.ln-ra-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.ln-ra-facts div { padding: .5rem .6rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.ln-ra-facts span { display: block; font-size: .72rem; color: var(--muted); font-weight: 700; }
+.ln-ra-facts b { color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.ln-ra-ages .ln-res { margin-top: .2rem; }
+
+/* ralli: alligation balance */
+.ln-ra-beam { position: relative; height: 122px; margin: 0 30px; }
+.ln-ra-beam .mlab { position: absolute; top: 0; transform: translateX(-50%); font-size: .78rem; font-weight: 800; color: var(--ink); white-space: nowrap; padding: .15rem .5rem; border-radius: 8px; background: var(--card); border: 1px solid var(--line); }
+.ln-ra-beam .w { position: absolute; bottom: 22px; transform: translateX(-50%); }
+.ln-ra-beam .w.l { left: 0; }
+.ln-ra-beam .w.r { left: 100%; }
+.ln-ra-beam .box { width: 48px; border-radius: 8px 8px 4px 4px; display: grid; place-items: center; transition: height .2s; }
+.ln-ra-beam .box b { color: #fff; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.ln-ra-beam .bar { position: absolute; left: -6px; right: -6px; bottom: 16px; height: 6px; border-radius: 3px; background: var(--line-strong); }
+.ln-ra-beam .piv { position: absolute; bottom: 0; width: 0; height: 0; transform: translateX(-50%); border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 16px solid var(--ink); transition: left .2s; }
+.ln-ra-dist { display: flex; margin: .35rem 30px 0; }
+.ln-ra-dist span { min-width: 0; text-align: center; font-size: .8rem; font-weight: 800; padding-top: .2rem; border-top: 2px solid var(--line-strong); font-variant-numeric: tabular-nums; transition: flex .2s; }
+.ln-ra-dist .dl { color: var(--accent-ink); border-right: 1px solid var(--line-strong); }
+.ln-ra-dist .dr { color: var(--sel); }
+.ln-ra-axis { display: flex; justify-content: space-between; gap: .5rem; margin-top: .5rem; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.ln-ra-axis span { display: inline-flex; align-items: center; gap: .35rem; }
+.ln-ra-axis i { width: 10px; height: 10px; border-radius: 3px; }
+@media (max-width: 720px) {
+  .ln-ra-strip .bl i { height: 32px; border-radius: 5px; }
+  .ln-ra-ag { grid-template-columns: 58px minmax(0, 1fr) 34px; gap: .5rem; }
+  .ln-ra-beam, .ln-ra-dist { margin-left: 26px; margin-right: 26px; }
+}

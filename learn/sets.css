@@ -1,0 +1,37 @@
+/* Learn chapter: Venn counting (widgets vnslide, vn3, vnfill) */
+
+.ln-vn-pic { margin: .2rem auto 0; max-width: 400px; }
+.ln-vn-svg { display: block; width: 100%; height: auto; }
+.ln-vn-svg .u { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.5; }
+.ln-vn-svg .c { stroke-width: 2.2; }
+.ln-vn-svg .c0 { fill: color-mix(in srgb, var(--sel) 10%, transparent); stroke: var(--sel); }
+.ln-vn-svg .c1 { fill: color-mix(in srgb, var(--warn) 10%, transparent); stroke: var(--warn); }
+.ln-vn-svg .c2 { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); }
+.ln-vn-svg .hl { fill: color-mix(in srgb, var(--mark) 34%, transparent); }
+.ln-vn-svg .hl.hn { fill: color-mix(in srgb, var(--mark) 16%, transparent); }
+.ln-vn-svg text { font: 600 10.5px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--muted); }
+.ln-vn-svg text.v { font-size: 17px; font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.ln-vn-svg text.v.q { fill: var(--faint); }
+.ln-vn-svg text.t { font-size: 13px; font-weight: 800; }
+.ln-vn-svg text.t0 { fill: var(--sel); }
+.ln-vn-svg text.t1 { fill: var(--warn-ink); }
+.ln-vn-svg text.t2 { fill: var(--accent-ink); }
+
+.ln-vn-sl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: .6rem; }
+.ln-vn-sl label { display: block; font-size: .86rem; font-weight: 600; color: var(--muted); min-width: 0; }
+.ln-vn-sl label b { color: var(--ink); margin-left: .2rem; font-variant-numeric: tabular-nums; }
+.ln-vn-sl .ln-slider { margin-top: .4rem; }
+
+.ln-vis .ln-seg + .ln-vn-pic { margin-top: .6rem; }
+
+.ln-vn-nav { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .7rem; flex-wrap: wrap; }
+.ln-vn-nav span { font-size: .84rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ln-vn-nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: .86rem; font-weight: 700; padding: .45rem .9rem; border-radius: 10px; cursor: pointer; }
+.ln-vn-nav button.nx { background: var(--sel-soft); color: var(--sel); border-color: transparent; }
+.ln-vn-nav button:disabled { opacity: .4; cursor: default; }
+
+@media (max-width: 720px) {
+  .ln-vn-sl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ln-vn-sl .ln-slider { margin: .1rem 0 .3rem; }
+  .ln-vn-svg text.v { font-size: 18px; }
+}

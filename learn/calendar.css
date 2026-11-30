@@ -1,0 +1,60 @@
+/* Learn chapter: Calendar and clock (widgets calWheel, clkFace) */
+
+.ln-cal, .ln-clk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.2rem; align-items: center; }
+.ln-cal-wheel, .ln-clk-face { display: block; width: 100%; max-width: 250px; height: auto; margin: 0 auto; }
+.ln-cal-side, .ln-clk-side { min-width: 0; }
+.ln-cal-lab, .ln-clk-lab { display: block; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-cal-lab b, .ln-clk-lab b { color: var(--ink); margin-left: .3rem; font-variant-numeric: tabular-nums; }
+.ln-clk-lab + .ln-clk-lab { margin-top: .3rem; }
+
+/* calWheel */
+.ln-cal-from { font-size: .92rem; font-weight: 600; color: var(--muted); margin-bottom: .2rem; }
+.ln-cal-from b { color: var(--sel); }
+.ln-cal-wheel text { font: 700 12px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--ink); }
+.ln-cal-wheel .nd circle { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.5; }
+.ln-cal-wheel .nd.st circle { stroke: var(--sel); stroke-width: 3; }
+.ln-cal-wheel .nd.en circle { fill: var(--accent); stroke: var(--accent); }
+.ln-cal-wheel .nd.en text { fill: #fff; }
+.ln-cal-wheel .trk { fill: none; stroke: var(--line-2); stroke-width: 2; stroke-dasharray: 3 4; }
+.ln-cal-wheel .arc { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.ln-cal-wheel .hd { fill: var(--accent); }
+.ln-cal-wheel text.big { font-size: 26px; font-weight: 800; fill: var(--accent-ink); }
+.ln-cal-wheel text.sm { font-size: 11px; font-weight: 600; fill: var(--muted); }
+.ln-cal-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.ln-cal-chips span { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: .35rem .5rem; border-radius: 10px; background: var(--card); border: 1px solid var(--line); line-height: 1.25; }
+.ln-cal-chips small { font-size: .7rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.ln-cal-chips b { font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ln-cal-chips span.lp { background: var(--warn-soft); border-color: transparent; }
+.ln-cal-chips span.lp b, .ln-cal-chips span.lp small { color: var(--warn-ink); }
+
+/* clkFace */
+.ln-clk-time { font-size: 1.7rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: .2rem; }
+.ln-clk-time .ln-frac, .ln-clk-marks .ln-frac, .ln-clk-read .ln-frac, .ln-clk-lab .ln-frac { vertical-align: middle; }
+.ln-clk-time .ln-frac { font-size: .6em; }
+.ln-clk-face .rim { fill: var(--card); stroke: var(--line-strong); stroke-width: 2; }
+.ln-clk-face .tk { stroke: var(--faint); stroke-width: 1; }
+.ln-clk-face .tk.b { stroke: var(--muted); stroke-width: 2.5; }
+.ln-clk-face text.num { font: 700 15px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--ink); }
+.ln-clk-face .sec { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.ln-clk-face text.ang { font: 800 14px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--accent-ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.ln-clk-face .mh { stroke: var(--sel); stroke-width: 4; stroke-linecap: round; }
+.ln-clk-face .hh { stroke: var(--warn); stroke-width: 7; stroke-linecap: round; }
+.ln-clk-face .pin { fill: var(--ink); }
+.ln-clk-read { display: grid; gap: .3rem; margin-top: .8rem; font-size: .86rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ln-clk-read b { color: var(--ink); }
+.ln-clk-read .k { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: .4rem; vertical-align: middle; }
+.ln-clk-read .k.mh { background: var(--sel); }
+.ln-clk-read .k.hh { background: var(--warn); height: 6px; }
+.ln-clk-marks { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.ln-clk-marks button { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: .35rem .6rem; font: inherit; cursor: pointer; text-align: left; }
+.ln-clk-marks button b { font-size: .82rem; color: var(--ink); }
+.ln-clk-marks button span { font-size: .74rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.ln-clk-marks button.on { border-color: var(--accent); background: var(--accent-soft); }
+.ln-clk-marks p { margin: .2rem 0 0; font-size: .82rem; color: var(--warn-ink); font-weight: 600; }
+
+/* stack the picture over the controls when the box is narrow (phone, or a preview card) */
+.ln-cal-box, .ln-clk-box { container-type: inline-size; }
+@container (max-width: 520px) {
+  .ln-cal, .ln-clk { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .ln-cal-wheel, .ln-clk-face { max-width: 230px; }
+}

@@ -1,0 +1,72 @@
+/* Learn chapter: Fractions and simplification (widgets frbar, frline, bodmas) */
+
+/* frbar: a bar cut into equal parts */
+.ln-fr-rows { display: grid; gap: .6rem; }
+.ln-fr-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .6rem; align-items: center; }
+.ln-fr-row > .lab { text-align: center; font-size: 1.05rem; }
+.ln-fr-row > .lab.bad .ln-frac { color: var(--bad-ink); }
+.ln-fr-bar { display: flex; gap: 4px; height: 40px; min-width: 0; }
+.ln-fr-bar .g { flex: 1 1 0; min-width: 0; display: flex; gap: 1px; }
+.ln-fr-bar i { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 5px;
+  font-style: normal; font-size: .68rem; font-weight: 700; color: var(--muted); white-space: nowrap; transition: background-color .15s; }
+.ln-fr-bar i.on { background: var(--sel); border-color: var(--sel); color: #fff; }
+.ln-fr-bar i.on2 { background: var(--warn); border-color: var(--warn); color: #fff; }
+.ln-fr-bar i.bad { background: var(--bad-soft); border: 1.5px dashed var(--bad); }
+.ln-fr-eq { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; margin-top: 1rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ln-fr-eq em { font-style: normal; color: var(--faint); }
+.ln-fr-eq .v { font-size: 1.15rem; color: var(--ink); font-weight: 800; }
+.ln-fr-lab { display: block; margin-bottom: .8rem; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-fr-lab b { color: var(--ink); margin: 0 .2rem; }
+.ln-vis .ln-seg + .ln-fr-rows { margin-top: .9rem; }
+
+/* frline: fractions on a number line */
+.ln-fr-line { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.ln-fr-line text { font: 800 15px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--ink); }
+.ln-fr-line text.nm { font-size: 12px; fill: var(--muted); }
+.ln-fr-line text.tk { font-size: 11px; font-weight: 600; fill: var(--muted); }
+.ln-fr-line .fb { stroke: var(--ink); stroke-width: 1.6; }
+.ln-fr-line .lead { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+.ln-fr-line .ax { stroke: var(--line-strong); stroke-width: 2; }
+.ln-fr-line .tick { stroke: var(--line-strong); stroke-width: 1.5; }
+.ln-fr-line .pt { fill: var(--sel); }
+.ln-fr-line .you .pt { fill: var(--warn); }
+.ln-fr-line .you text { fill: var(--warn-ink); }
+.ln-fr-line .you .fb { stroke: var(--warn-ink); }
+.ln-fr-ord { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .4rem; margin-top: .6rem; }
+.ln-fr-ord > span { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .5rem; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+.ln-fr-ord > span.you { border-color: var(--warn); background: var(--warn-soft); }
+.ln-fr-ord em { font-style: normal; font-weight: 800; font-size: .78rem; color: var(--muted); }
+.ln-fr-ord small { font-size: .74rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ln-fr-ord > i { font-style: normal; font-weight: 800; color: var(--faint); }
+
+/* bodmas: the step machine */
+.ln-fr-lets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ln-fr-lets span { text-align: center; padding: .35rem .1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card); min-width: 0; }
+.ln-fr-lets b { display: block; font-size: 1.1rem; line-height: 1.2; color: var(--muted); }
+.ln-fr-lets small { display: block; font-size: .64rem; color: var(--faint); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.ln-fr-lets span.on { background: var(--sel-soft); border-color: var(--sel); }
+.ln-fr-lets span.on b, .ln-fr-lets span.on small { color: var(--sel); }
+.ln-fr-steps { display: grid; gap: .35rem; margin-top: .8rem; }
+.ln-fr-steps .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .8rem; align-items: center; padding: .45rem .7rem; border-radius: 10px; background: var(--card); border: 1px solid var(--line-2); }
+.ln-fr-steps .r.cur { border-color: var(--sel); }
+.ln-fr-steps .ex { font-size: 1.05rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.9; }
+.ln-fr-steps .ex .hi { background: var(--warn-soft); color: var(--warn-ink); border-radius: 6px; padding: .05rem .25rem; box-shadow: inset 0 -2px 0 var(--warn); white-space: nowrap; }
+.ln-fr-steps .ex .hi .ln-frac { color: var(--warn-ink); }
+.ln-fr-steps .ex .ans { display: inline-block; border: 2px solid var(--accent); border-radius: 8px; padding: 0 .4rem; }
+.ln-fr-steps .nt { font-size: .82rem; color: var(--muted); font-weight: 600; text-align: right; }
+.ln-fr-steps .nt b { color: var(--sel); margin-right: .25rem; }
+.ln-fr-ctl { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+@media (max-width: 720px) {
+  .ln-fr-row { grid-template-columns: 2.6rem minmax(0, 1fr); gap: .45rem; }
+  .ln-fr-bar { gap: 3px; height: 36px; }
+  .ln-fr-line text { font-size: 17px; }
+  .ln-fr-line text.nm { font-size: 13px; }
+  .ln-fr-line text.tk { font-size: 13px; }
+  .ln-fr-lets { gap: 3px; }
+  .ln-fr-lets span { padding: .3rem 0; }
+  .ln-fr-lets small { font-size: .54rem; letter-spacing: -.01em; text-overflow: clip; }
+  .ln-fr-steps .r { grid-template-columns: minmax(0, 1fr); }
+  .ln-fr-steps .nt { text-align: left; }
+}

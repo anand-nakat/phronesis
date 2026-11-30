@@ -1,0 +1,58 @@
+/* Learn chapter: Counting and arrangements (widgets ctSlots, ctList, ctCircle) */
+.ln-ct { display: grid; gap: .8rem; min-width: 0; }
+.ln-ct > .ln-seg { justify-self: start; }
+.ln-ct-segs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ln-ct-segs:empty { display: none; }
+.ln-ct-ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .2rem 1rem; }
+.ln-ct-lab { display: block; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-ct-lab b { color: var(--ink); margin-left: .3rem; font-variant-numeric: tabular-nums; }
+.ln-ct-lab .ln-slider { margin: .35rem 0 .1rem; }
+.ln-ct .ln-res, .ln-ct .ln-formula { margin: 0; }
+.ln-ct-note { margin: 0; font-size: .84rem; color: var(--muted); font-weight: 600; }
+
+/* slots */
+.ln-ct-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.ln-ct-slot { display: grid; justify-items: center; align-content: start; gap: .15rem; min-width: 64px; max-width: 100%; padding: .5rem .6rem; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); text-align: center; }
+.ln-ct-slot .lab { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.ln-ct-slot > b, .ln-ct-slot .st b { font-size: 1.5rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.ln-ct-slot .why { font-size: .72rem; color: var(--muted); max-width: 8.5em; line-height: 1.3; }
+.ln-ct-slot .fst { font-size: .64rem; font-weight: 800; color: var(--warn-ink); text-transform: uppercase; letter-spacing: .03em; }
+.ln-ct-slot.first { border-color: var(--warn); background: var(--warn-soft); }
+.ln-ct-slot.tot { border-color: var(--accent); background: var(--accent-soft); }
+.ln-ct-slot.tot > b { color: var(--accent-ink); }
+.ln-ct-slot.sm { min-width: 38px; padding: .35rem .4rem; }
+.ln-ct-slot.sm > b { font-size: 1.15rem; }
+.ln-ct-slot .st { display: flex; align-items: center; gap: .35rem; }
+.ln-ct-slot .st button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--ink); font: inherit; font-weight: 800; line-height: 1; cursor: pointer; }
+.ln-ct-slot .st button:hover { border-color: var(--accent); color: var(--accent-ink); }
+.ln-ct-cell { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; }
+.ln-ct-op { font-size: 1.15rem; font-weight: 800; color: var(--muted); }
+
+/* svg: tree and circle */
+.ln-ct-svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+.ln-ct-svg text { font: 600 10.5px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--muted); paint-order: stroke; stroke: var(--raised); stroke-width: 3px; stroke-linejoin: round; }
+.ln-ct-svg text.ac { fill: var(--accent-ink); font-weight: 800; font-size: 12px; }
+.ln-ct-svg .ed line { stroke: var(--line-strong); stroke-width: 1.4; }
+.ln-ct-svg .nd { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+.ln-ct-svg .lf { fill: var(--accent); }
+.ln-ct-circ { max-width: 290px; }
+.ln-ct-svg .l { stroke: var(--line-strong); stroke-width: 1.2; }
+.ln-ct-svg .a { stroke: var(--accent); stroke-width: 2.6; }
+.ln-ct-svg .side { stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; }
+.ln-ct-svg .dg { stroke: var(--sel); stroke-width: 1.2; opacity: .6; }
+.ln-ct-svg .pt { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.ln-ct-svg .pt.on { fill: var(--accent); stroke: var(--accent); }
+.ln-ct-svg text.pl { fill: var(--ink); font-weight: 800; font-size: 12px; }
+
+/* list of orders */
+.ln-ct-list { display: flex; flex-wrap: wrap; gap: .35rem; align-items: flex-start; }
+.ln-ct-chip { padding: .2rem .45rem; border-radius: 7px; background: var(--sel-soft); color: var(--sel); font-weight: 800; font-size: .88rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+.ln-ct-chip sub { font-size: .62rem; letter-spacing: 0; }
+.ln-ct-grp { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; padding: .3rem .35rem; border: 1.5px dashed var(--accent); border-radius: 10px; background: var(--card); max-width: 100%; }
+.ln-ct-grp > b { padding: 0 .3rem; color: var(--accent-ink); font-weight: 800; font-size: .9rem; letter-spacing: .05em; }
+.ln-ct-grp .ln-ct-chip { font-size: .78rem; opacity: .85; }
+@media (max-width: 720px) {
+  .ln-ct-slot { min-width: 54px; padding: .4rem .45rem; }
+  .ln-ct-slot > b, .ln-ct-slot .st b { font-size: 1.25rem; }
+  .ln-ct-row, .ln-ct-cell { gap: .3rem; }
+}

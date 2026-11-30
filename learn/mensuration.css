@@ -1,0 +1,44 @@
+/* Learn chapter: Area and perimeter (widgets msFig, msCircle, msPath) */
+.ln-ms { display: grid; gap: .7rem; min-width: 0; }
+.ln-ms > .ln-seg { justify-self: start; }
+.ln-ms-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
+.ln-ms-svg text { font: 600 12px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--muted); }
+.ln-ms-svg text.ink { fill: var(--ink); font-weight: 800; }
+.ln-ms-svg text.ac { fill: var(--accent-ink); font-weight: 800; }
+.ln-ms-svg text.se { fill: var(--sel); font-weight: 800; }
+.ln-ms-svg text.wa { fill: var(--warn-ink); font-weight: 800; }
+.ln-ms-ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .1rem 1rem; }
+.ln-ms-ctl label { display: block; font-size: .86rem; font-weight: 600; color: var(--muted); }
+.ln-ms-ctl label b { color: var(--ink); margin-left: .3rem; font-variant-numeric: tabular-nums; }
+.ln-ms-ctl .ln-slider { margin-top: .45rem; }
+.ln-ms .ln-res { margin-top: .2rem; }
+
+/* msFig */
+.ln-ms-svg .cell { fill: var(--accent-soft); stroke: color-mix(in srgb, var(--accent) 35%, transparent); stroke-width: 1; }
+.ln-ms-svg .fence { fill: none; stroke: var(--warn); stroke-width: 4; stroke-linejoin: round; }
+.ln-ms-svg .fence.thin { stroke-width: 2.5; }
+.ln-ms-svg .grid { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1; }
+.ln-ms-svg .one { fill: var(--warn); }
+.ln-ms-svg .ptr { stroke: var(--warn); stroke-width: 1.5; }
+.ln-ms-svg .box { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ln-ms-svg .tri { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; transition: all .2s; }
+.ln-ms-svg .hl { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ln-ms-svg .hyp { stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; }
+.ln-ms-svg .mark { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+/* msCircle */
+.ln-ms-svg .disc { fill: var(--sel-soft); }
+.ln-ms-svg .rim { fill: none; stroke: var(--sel); stroke-width: 4; stroke-linecap: round; }
+.ln-ms-svg .dia { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.ln-ms-svg .dot { fill: var(--ink); }
+.ln-ms-svg .rsq { fill: none; stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ln-ms-svg .tick { stroke: var(--ink); stroke-width: 1.5; }
+
+/* msPath */
+.ln-ms-svg .path { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+.ln-ms-svg .corner { fill: var(--warn); opacity: .75; }
+.ln-ms-svg .grass { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+
+@media (max-width: 720px) {
+  .ln-ms-svg text { font-size: 13px; }
+}

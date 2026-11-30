@@ -1,0 +1,33 @@
+/* Learn chapter: Teaching support and evaluation (widgets tseCone, tseGpa) */
+
+/* tseCone: Dale's Cone of Experience */
+.tse-cone { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .7rem; max-width: 520px; margin: 0 auto; }
+.tse-cone .axis { display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: .2rem 0; }
+.tse-cone .axis i { flex: 1; width: 3px; margin: .35rem 0; border-radius: 3px; background: linear-gradient(var(--sel), var(--accent)); }
+.tse-cone .bands { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tse-cone .bands button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: .32rem .4rem; font: inherit; font-size: .78rem; font-weight: 700; line-height: 1.2; cursor: pointer; min-height: 2rem; }
+.tse-cone .bands button.c { background: var(--accent-soft); }
+.tse-cone .bands button.a { background: var(--sel-soft); }
+.tse-cone .bands button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tse-cone + .ln-formula, .tse-cone-wrap .ln-formula { margin-top: .8rem; }
+
+/* tseGpa: SGPA and CGPA */
+.tse-gpa { max-width: 560px; }
+.tse-gpa .ln-seg { margin-bottom: .8rem; }
+.tse-gpa .rows { display: grid; grid-template-columns: minmax(2.8rem, 1fr) auto auto minmax(2.4rem, auto); gap: .35rem .6rem; align-items: center; }
+.tse-gpa .hd { font-size: .74rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.tse-gpa .nm { font-weight: 700; color: var(--ink); font-size: .9rem; white-space: nowrap; }
+.tse-gpa .stp { display: inline-flex; align-items: center; gap: .25rem; }
+.tse-gpa .stp button { width: 1.9rem; height: 1.9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.tse-gpa .stp b { min-width: 2.1rem; text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tse-gpa select { font: inherit; font-size: .86rem; font-weight: 700; padding: .3rem .35rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.tse-gpa .pr { text-align: right; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tse-gpa .pr small { display: block; font-size: .7rem; font-weight: 600; color: var(--muted); }
+@media (max-width: 560px) {
+  .tse-gpa .rows { gap: .35rem .4rem; }
+  .tse-gpa .nm { font-size: .82rem; }
+  .tse-gpa .stp button { width: 1.7rem; height: 1.7rem; }
+  .tse-gpa .stp b { min-width: 1.7rem; }
+  .tse-gpa .pr small { display: none; }
+  .tse-cone .bands button { font-size: .72rem; }
+}

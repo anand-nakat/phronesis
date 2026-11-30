@@ -1,0 +1,16 @@
+/* Learn chapter: Variables, sampling, hypothesis and statistics (widget rqcurve) */
+.rq-curve { display: block; width: 100%; max-width: 460px; height: auto; margin: .6rem auto 0; }
+.rq-curve text { font: 600 11px 'Plus Jakarta Sans', system-ui, sans-serif; fill: var(--muted); }
+.rq-curve text.lb { font-weight: 800; font-size: 11.5px; }
+.rq-curve .ax { stroke: var(--line-strong); stroke-width: 1.5; }
+.rq-curve .tk { stroke: var(--line-strong); stroke-width: 1; }
+.rq-curve .cv { fill: none; stroke: var(--sel); stroke-width: 2.5; stroke-linejoin: round; }
+.rq-curve .ref { fill: none; stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.rq-curve .sh { fill: color-mix(in srgb, var(--accent) 38%, transparent); stroke: none; }
+.rq-curve line.mn { stroke: var(--bad); stroke-width: 2; }
+.rq-curve line.md { stroke: var(--accent-ink); stroke-width: 2; }
+.rq-curve line.mo { stroke: var(--sel); stroke-width: 2; stroke-dasharray: 4 3; }
+.rq-curve text.mn { fill: var(--bad-ink); }
+.rq-curve text.md { fill: var(--accent-ink); }
+.rq-curve text.mo { fill: var(--sel); }
+.ln-vis .rq-wrap .ln-seg { margin-bottom: .2rem; }
