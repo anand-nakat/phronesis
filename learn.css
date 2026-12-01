@@ -310,6 +310,7 @@ a.ln-ch:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .ln-toc { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
 .ln-toc a { text-decoration: none !important; }
 .ln-notes { line-height: 1.65; }
+.ln-notes p, .ln-notes li, .ln-notes blockquote { max-width: 80ch; }
 .ln-notes .ln-nh { scroll-margin-top: 140px; color: var(--ink); }
 .ln-notes h3.ln-nh { font-size: 1.3rem; margin: .2rem 0 .8rem; }
 .ln-notes h4.ln-nh { font-size: 1.08rem; margin: 1.6rem 0 .6rem; padding-top: 1rem; border-top: 1px solid var(--line-2); }

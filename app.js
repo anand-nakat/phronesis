@@ -1112,6 +1112,7 @@ function render() {
   const [, route, arg] = location.hash.split('/');
   if (route !== 'quiz') stopTimer();
   document.body.classList.toggle('in-quiz', route === 'quiz');
+  document.body.classList.toggle('wide', route === 'learn');
   const m = app(); m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter');
   clearTimeout(render.t); render.t = setTimeout(() => m.classList.remove('enter'), 400); // later re-renders (e.g. choosing an option) stay still
   switch (route) {

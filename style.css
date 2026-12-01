@@ -57,7 +57,8 @@ h3 { font-size: 1rem; color: var(--ink); font-weight: 700; margin: 0; }
 .small { font-size: .875rem; }
 .spacer { flex: 1; }
 .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-main { max-width: 1080px; margin: 0 auto; padding: 1.75rem 1.5rem 4rem; }
+body.wide { --page: 1280px; } /* Learn: sidebar + two-column lessons need the room */
+main { max-width: var(--page, 1080px); margin: 0 auto; padding: 1.75rem 1.5rem 4rem; }
 .loading { display: flex; align-items: center; gap: .7rem; color: var(--muted); padding: 3rem 0; justify-content: center; }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -66,7 +67,7 @@ main.enter > * { animation: rise .28s ease-out both; }
 
 /* top bar */
 .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
-.topbar-in { max-width: 1080px; margin: 0 auto; height: 64px; padding: 0 1.5rem; display: flex; align-items: center; gap: 2rem; }
+.topbar-in { max-width: var(--page, 1080px); margin: 0 auto; height: 64px; padding: 0 1.5rem; display: flex; align-items: center; gap: 2rem; }
 .brand { display: flex; align-items: center; gap: .55rem; color: var(--ink); font-weight: 700; font-size: 1.12rem; letter-spacing: -.01em; text-decoration: none !important; }
 .brand .logo { width: 34px; height: 34px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
