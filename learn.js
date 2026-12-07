@@ -187,38 +187,28 @@ LW.sort = function (root, o) {
 };
 // match: tap a left item, then its partner. o = { lt, rt, left: [], right: [] } (right[i] belongs to left[i])
 LW.match = function (root, o) {
-  // Rows: chair i sits in row i. A matched subject moves into the row of its chair, so each pair reads across.
-  const n = o.left.length, start = o.right.map((_, i) => i);
+  const n = o.left.length, order = o.right.map((_, i) => i);
   const rnd = lnRand(lnHash(o.left.join('|')));
-  for (let k = n - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); [start[k], start[r]] = [start[r], start[k]]; }
-  let pos = start.slice(); const got = {}; let sel = null, miss = null;
-  const place = (i) => { const r = pos.indexOf(i); [pos[i], pos[r]] = [pos[r], pos[i]]; got[i] = true; };
+  for (let k = n - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); [order[k], order[r]] = [order[r], order[k]]; }
+  const got = {}; let sel = null, miss = null;
   const draw = () => {
-    const before = {}; root.querySelectorAll('[data-r]').forEach((b) => (before[b.dataset.r] = b.getBoundingClientRect().top));
     const done = Object.keys(got).length;
-    root.innerHTML = `<div class="ln-match"><div class="hd">${o.lt || 'List I'}</div><div class="hd">${o.rt || 'List II'}</div>
-        ${o.left.map((t, i) => { const j = pos[i], ok = got[i], rd = Object.prototype.hasOwnProperty.call(got, j) && pos[j] === j;
-          return `<button type="button" data-l="${i}" class="${ok ? 'done' : sel === i ? 'sel' : ''}${miss && miss[0] === i ? ' miss' : ''}"><span>${t}</span></button>
-          <button type="button" data-r="${j}" class="${rd ? 'done' : ''}${miss && miss[1] === j ? ' miss' : ''}">${rd ? '<span class="pn">✓</span>' : ''}<span>${o.right[j]}</span></button>`; }).join('')}</div>
-      <p class="ln-res">${done === n ? `<b>All ${n} pairs matched.</b> Each pair now reads across.` : sel == null ? `Tap an item in ${o.lt || 'List I'}, then its partner. <b>${done} of ${n}</b> done.` : 'Now tap its partner on the right.'}
+    root.innerHTML = `<div class="ln-match"><div class="col"><div class="hd">${o.lt || 'List I'}</div>
+        ${o.left.map((t, i) => `<button type="button" data-l="${i}" class="${got[i] != null ? 'done' : sel === i ? 'sel' : ''}${miss && miss[0] === i ? ' miss' : ''}">${got[i] != null ? `<span class="pn">${got[i] + 1}</span>` : ''}<span>${t}</span></button>`).join('')}</div>
+      <div class="col"><div class="hd">${o.rt || 'List II'}</div>
+        ${order.map((j) => { const li = Object.keys(got).find((k) => +k === j); return `<button type="button" data-r="${j}" class="${li != null ? 'done' : ''}${miss && miss[1] === j ? ' miss' : ''}">${li != null ? `<span class="pn">${got[li] + 1}</span>` : ''}<span>${o.right[j]}</span></button>`; }).join('')}</div></div>
+      <p class="ln-res">${done === n ? `<b>All ${n} pairs matched.</b>` : sel == null ? `Tap an item in ${o.lt || 'List I'}, then its partner. <b>${done} of ${n}</b> done.` : 'Now tap its partner on the right.'}
       ${done < n ? ' <button type="button" class="linkbtn" data-show="1">Show the answers</button>' : ' <button type="button" class="linkbtn" data-again="1">Start again</button>'}</p>`;
-    // slide the moved subjects from their old place to the new one
-    root.querySelectorAll('[data-r]').forEach((b) => { const t0 = before[b.dataset.r]; if (t0 == null) return; const d = t0 - b.getBoundingClientRect().top;
-      if (Math.abs(d) > 1 && b.animate) b.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
-    root.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { const i = +b.dataset.l; if (!got[i]) { sel = i; miss = null; draw(); } }));
+    root.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { const i = +b.dataset.l; if (got[i] == null) { sel = i; miss = null; draw(); } }));
     root.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => {
-      const j = +b.dataset.r; if (sel == null || got[j]) return;
-      if (j === sel) { place(j); sel = null; miss = null; } else { miss = [sel, j]; sel = null; }
+      const j = +b.dataset.r; if (sel == null || Object.keys(got).some((k) => +k === j)) return;
+      if (j === sel) { got[sel] = Object.keys(got).length; sel = null; miss = null; } else { miss = [sel, j]; sel = null; }
       draw();
     }));
-    const sh = root.querySelector('[data-show]'); if (sh) sh.onclick = () => { o.left.forEach((_, i) => { if (!got[i]) place(i); }); sel = null; draw(); };
-    const ag = root.querySelector('[data-again]'); if (ag) ag.onclick = () => { for (const k in got) delete got[k]; pos = start.slice(); draw(); };
+    const sh = root.querySelector('[data-show]'); if (sh) sh.onclick = () => { o.left.forEach((_, i) => { if (got[i] == null) got[i] = Object.keys(got).length; }); sel = null; draw(); };
+    const ag = root.querySelector('[data-again]'); if (ag) ag.onclick = () => { for (const k in got) delete got[k]; draw(); };
   };
   draw();
-};
-// list: every stop of a timeline at once. o = { items: [{ k, t, d, tag, tagc }] }
-LW.list = function (root, o) {
-  root.innerHTML = `<div class="ln-tlall">${o.items.map((it) => `<div class="r"><span class="k">${it.k}</span><div>${it.tag ? `<span class="ln-chip ${it.tagc || 'blue'}">${it.tag}</span>` : ''}<b>${it.t}</b><p>${it.d}</p></div></div>`).join('')}</div>`;
 };
 // flip: cards with a front and a back. o = { cards: [{ f, b }], ask }
 LW.flip = function (root, o) {
@@ -251,7 +241,7 @@ LW.steps = function (root, o) {
   let cur = 0;
   const draw = () => {
     const it = o.items[cur];
-    root.innerHTML = `<div class="ln-tl"><div class="dots${o.items.length > 7 ? ' many' : ''}">${o.items.map((x, i) => `<button type="button" data-i="${i}" class="${i < cur ? 'past' : i === cur ? 'on' : ''}"><i></i><span>${x.k}</span></button>`).join('')}</div>
+    root.innerHTML = `<div class="ln-tl"><div class="dots">${o.items.map((x, i) => `<button type="button" data-i="${i}" class="${i < cur ? 'past' : i === cur ? 'on' : ''}"><i></i><span>${x.k}</span></button>`).join('')}</div>
       <input class="ln-slider" type="range" min="0" max="${o.items.length - 1}" value="${cur}" aria-label="Move along the timeline">
       <div class="card1">${it.tag ? `<span class="ln-chip ${it.tagc || 'blue'}">${it.tag}</span>` : ''}<b>${it.t}</b><p>${it.d}</p></div></div>`;
     root.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => { cur = +b.dataset.i; draw(); }));
@@ -785,7 +775,7 @@ function lnPerm(c, key, s) {
 }
 
 const lnState = { checks: {}, pat: {}, fresh: null, ready: false };
-const LEARN_V = 12; // bump when chapter files change, so browsers fetch the new copy
+const LEARN_V = 5; // bump when chapter files change, so browsers fetch the new copy
 
 /* ---------------- views ---------------- */
 function viewLearn(parts) {
