@@ -9,6 +9,9 @@ A static site for practising Paper 1 and Philosophy previous-year questions (114
 | `index.html` | Page shell | Paste |
 | `style.css` | Styles (light and dark) | Paste |
 | `app.js` | The app | Paste |
+| `learn.js`, `learn.css` | The Learn section: engine, widgets and the Percentage chapter | Paste |
+| `learn/` | The other Learn chapters (`.js`, some with `.css`) and `learn/notes/` (the revision notes for the Full notes pages) | Upload the folder |
+| `vendor/katex/` | KaTeX maths renderer (MIT licence), with its fonts | Upload the folder |
 | `quiz-data.json` | All papers and explanations, with the 21 images embedded (8.2 MB) | Upload: **Add file → Upload files** on the repo page, then drag it in |
 | `README.md` | This file | Optional |
 
@@ -29,8 +32,25 @@ Papers → **Mocks** lists numbered mock exams written by Phronesis in the patte
 ## Scores and cut-offs
 After a full exam, the result shows Paper 1, Paper 2 and the total separately, and compares the total with that cycle's official Philosophy JRF and Assistant Professor cut-offs for the category you pick (remembered in this browser). The paper page shows the same cut-offs before you start. For CBSE papers (2012–2017) Paper 1 had 60 questions of which the first 50 answered are marked, as in the real exam. Cut-off data lives in `data/cutoffs.json`.
 
+## Learn (Paper 1, unit by unit)
+The **Learn** tab teaches Paper 1 unit by unit, in 54 chapters:
+- **Unit 1 Teaching aptitude** (5), **Unit 2 Research aptitude** (5), **Unit 4 Communication** (5), **Unit 6 Logical reasoning** (5), **Unit 8 ICT** (4), **Unit 9 People, development and environment** (8), **Unit 10 Higher education system** (8).
+- **Unit 5 Mathematical aptitude** (14), in four groups: number basics; arithmetic (percentage, profit and loss, interest, averages, ratio, speed, work); shapes, sets and counting; and the mixed-statements exam format.
+
+Each chapter has:
+- **Ideas**: short guided lessons with a picture to play with. Maths chapters use sliders and diagrams; the other units use sorting boards, match-the-pairs, flip cards, timelines and scales.
+- **Worked patterns**: questions in the NTA formats (match list, sequence, assertion–reason, "which statements are correct", "which is NOT"). You try first, then the solution opens one step at a time.
+- **Practice**: 10 to 14 questions. Most are original; some are real NET questions from before 2016 (they also count in Stats). No question copies a 2016+ paper or the site's mocks.
+- **A revision sheet**, and for the non-maths units a **Full notes** page: the matching sections of the revision notes, searchable, with tables shown as cards on a phone.
+
+Every answer shows the working or reasoning line by line: maths on the left (drawn by KaTeX) with a plain note, or a statement with a True/False mark and the reason. Every wrong option is ruled out with a reason. Options of original questions are reordered so that answers and traps fall evenly on options 1 to 4.
+
+**Your weak areas.** Learn uses the same Paper 1 answers as Stats (all previous-year papers; mocks are not counted) to tag each unit and chapter: **Weak** below 50%, **Needs work** 50–64%, **Strong** 65% or more. A unit needs at least 10 answers and a chapter at least 5; below that, the tag says "few answers yet". The **Your focus** card at the top ranks the units, weakest first, and lists up to 5 chapters to study first. **Weakest first** reorders the units on the page (the choice is remembered). Each chapter page also shows your accuracy on its topic. Chapters match questions through the syllabus topic tags (`LN_TOPICS` in `learn.js`). Only 2021+ papers carry these tags, so older answers do not count here.
+
+Percentage is in `learn.js`. Every other chapter is a file `learn/<id>.js` that calls `learnAdd({...})`, sometimes with its own `learn/<id>.css`. The notes for the Full notes pages are copies in `learn/notes/`; after editing `notes/paper1/`, run `python3 tools/copy_learn_notes.py`. After you change any chapter or notes file, raise `LEARN_V` in `learn.js` so browsers fetch the new copy. To check a chapter end to end: `python3 -u cook/learn/check_chapter.py <id> <chrome-port> <http-port> --shots`.
+
 ## Deploy on GitHub Pages
-1. Create a repository and add the four files above to its root.
+1. Create a repository and add the files and folders above to its root.
 2. Go to **Settings → Pages → Build and deployment**. Choose *Deploy from a branch*, then `main` and `/ (root)`, and save.
 3. The site appears at `https://<username>.github.io/<repo>/` within a minute or two.
 
