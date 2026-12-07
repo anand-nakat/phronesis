@@ -34,7 +34,7 @@
   learnAdd({
     id: 'he-nep', title: "NEP 2020, regulators and schemes", minutes: 35,
     blurb: "NEP 2020 and its instruments, regulators and apex bodies, schemes, rankings and initiatives.",
-    notes: { file: '01-higher-education-system', sections: ["6.3 National Education Policy 2020", "6.4 Regulators and apex bodies", "6.5 Schemes, rankings and initiatives"] },
+    notes: { file: '01-higher-education-system', sections: ["6.3 National Education Policy 2020", "6.4 Regulators and apex bodies", "6.5 Schemes, rankings and initiatives", "Likely in December 2026"] },
     ideas: [
       {
         id: 'nep-targets', title: 'NEP 2020: principles and target years', line: 'NEP 2020 has <em>four target years</em>: 2025, 2030, 2035 and 2040.',

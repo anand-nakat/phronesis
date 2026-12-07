@@ -299,6 +299,79 @@ Counts are questions per period. The 2024–26 column covers June 2024 (re-exam)
 
 **How NTA asks it:** match commission ↔ chair or recommendation; arrange commissions or institutions in time order; "which were recommendations of X" with 5 statements, two of them absurd (close the UGC, abolish agricultural universities). *Example:* match NKC, Radhakrishnan, Kothari, Mudaliar with independent regulator, UGC, Indian Educational Service, 12th class in university.
 
+### 2.6 Committees and policies, 1994–2026 (one timeline)
+
+One list of the higher-education committees and policies from 1994 to 2026, in time order. More details: 2.1, B2, 6.3–6.5 and B6.
+
+**Marks:** ★★ = core item, asked many times. ★ = asked in a past NET paper, or very likely. No mark = low frequency; know the chair and one line.
+
+**Just before 1994 (still used in sequences):** Ramamurti NPE Review Committee (1990); Janardhana Reddy CABE committee (1992), which led to the revised NPE 1992; Punnayya Committee (1992–93): universities must raise part of their own funds; Yash Pal, "Learning without Burden" (1993): **school** load, not higher education.
+
+**A. Committees and commissions**
+
+| Year | Committee | Chair | What it did |
+|---|---|---|---|
+| 1994 | High Power Committee on Mobilisation of Additional Resources for Technical Education (AICTE) | **D. Swaminathan** | Ways for technical institutions to raise their own money: higher fees, renting out facilities. Same model as Punnayya. |
+| 1997 | UGC Pay Review Committee | **R. P. Rastogi** | Pay of university and college teachers (5th Pay Commission cycle) |
+| 1998 ★ | Review of the Regional Engineering Colleges | **R. A. Mashelkar** | RECs became **National Institutes of Technology** (renamed from 2002; NIT Act 2007) |
+| 1999 ★ | Parliamentary Committee on value education | **S. B. Chavan** | Five core values: **truth, righteous conduct, peace, love, non-violence** |
+| 2000 ★ | "A Policy Framework for Reforms in Education" (PM's Council on Trade and Industry) | **Mukesh Ambani and Kumar Mangalam Birla** | Market model: the user pays fees; more private universities; government money mainly for school education |
+| 2005 | CABE Committee on Autonomy of Higher Education Institutions | **Kanti Biswas** (Education Minister, West Bengal) | More academic, administrative and financial autonomy, with accountability |
+| 2005 | CABE Committee on Financing of Higher and Technical Education | **M. A. A. Fatmi** | Funding of higher and technical education |
+| 2005–09 ★★ | **National Knowledge Commission** (NKC) | **Sam Pitroda** | **1,500 universities**; GER 15% by 2015; **50 National Universities** without affiliated colleges; **IRAHE** (one independent regulator); VCs chosen on merit, not politics |
+| 2006 | Oversight Committee on OBC reservation | **M. Veerappa Moily** | Put **27% OBC** reservation in central institutions into effect (CEI Act 2006). Seats increased by about 54%, so general seats did not fall. |
+| 2007 ★ | Committee on ragging | **R. K. Raghavan** | Led to the **UGC anti-ragging regulations, 2009** |
+| 2008 | UGC Pay Review Committee | **G. K. Chadha** | 6th Pay Commission pay for teachers |
+| 2008–09 ★★ | Committee to Advise on Renovation and Rejuvenation of Higher Education | **Yash Pal** | Reviewed the **UGC and AICTE**; one apex body, **NCHER**; supported the NKC on a single regulator |
+| 2009 | Review of deemed universities | **P. N. Tandon** | Found **44** deemed universities unfit |
+| 2010–11 | Committee on distance education | **N. R. Madhava Menon** | Made the distance-education rules of the UGC, AICTE and IGNOU (DEC) agree; equivalence with regular degrees. The DEC was closed in 2013 and the UGC took over. |
+| 2011 | Autonomy of the IITs | **Anil Kakodkar** | More financial and academic freedom for the IITs; many more Ph.D.s |
+| 2012 | Corporate participation in higher education | **N. R. Narayana Murthy** | Ways for companies to fund and support higher education and research |
+| 2012 ★ | Commission on teacher education | **Justice J. S. Verma** | Over **10,000** stand-alone teacher-education institutions "selling degrees" (quoted in NEP 2020); 2-year B.Ed. and integrated courses |
+| 2015 ★ | Committee to review the UGC | **Hari Gautam** | Critical of the UGC; a new national higher-education authority |
+| 2015–16 ★ | Committee for Evolution of the New Education Policy | **T. S. R. Subramanian** | Report 2016: an **Indian Education Service**; 6% of GDP for education. Input to the later draft. |
+| 2016 | UGC Pay Review Committee | **V. S. Chauhan** | 7th Pay Commission pay for teachers |
+| 2017–19 ★★ | Committee for the Draft NEP | **K. Kasturirangan** | Draft 2019 → **NEP 2020** |
+| 2018 | Empowered Expert Committee for **Institutions of Eminence** | **N. Gopalaswami** | Chose the IoEs. First list (2018): IIT Bombay, IIT Delhi, IISc, BITS Pilani, MAHE, Jio (greenfield). |
+| 2023 ★ | NAAC reform committee | **K. Radhakrishnan** (former ISRO chief) | **Binary accreditation**, then **Maturity-Based Graded Levels 1–5** |
+| 2024 ★ | High-Level Expert Committee on NTA reform | **K. Radhakrishnan** | Reform of how the NTA runs exams, after the NEET-UG 2024 problems |
+| 2025–26 | Joint Parliamentary Committee on the VBSA Bill | **D. Purandeswari** | Examines the single-regulator bill (see B, 2025) |
+
+**B. Policies, Acts, regulations and schemes**
+
+| Year | Policy, law or scheme | Key point |
+|---|---|---|
+| 1994 ★ | **NAAC** (UGC, Bengaluru) and **NBA** (AICTE) | NAAC accredits **institutions**; NBA accredits **programmes** |
+| 1995 | NCTE Act in force (passed 1993); PwD Act | Teacher-education regulator; disability rights |
+| 2002 | 86th Amendment | **Art. 21A** (education for ages 6–14 is a right); **Art. 51A(k)** (duty of parents) |
+| 2005 | 93rd Amendment | **Art. 15(5)**: reservation in admissions, including private institutions |
+| 2006 | Central Educational Institutions (Reservation in Admission) Act | 27% OBC in central institutions |
+| 2007 | **NIT Act** | NITs become Institutions of National Importance |
+| 2009 ★ | Central Universities Act; RTE Act; UGC anti-ragging regulations | New central universities; RTE in force 1 April 2010 |
+| 2013 ★ | **RUSA**; NSQF; UGC community colleges | Funds for **state** institutions (needs State Higher Education Councils). Successor: **PM-USHA** (2023). |
+| 2014 | IIIT Act | |
+| 2015 ★ | **CBCS**; **NIRF**; Skill India | Choice-based credits; national ranking |
+| 2016 | RPWD Act | 21 disabilities; replaced the PwD Act |
+| 2017 ★ | IIM Act; **SWAYAM**; **HEFA**; IoE regulations; **NTA** approved | IIMs award degrees; national MOOC platform; loans to HEIs |
+| 2018 ★ | Graded autonomy; plagiarism regulations; minimum-qualification regulations; draft HECI Act; PMRF; UGC-CARE; NCVET | Plagiarism: up to 10% no penalty; then levels 10–40%, 40–60%, above 60% |
+| 2019 | STARS; Mulya Pravah; Jeevan Kaushal; 103rd Amendment (EWS 10%); NMC Act | |
+| 2020 ★★ | **NEP 2020** (Cabinet, 29 July; Education Minister Ramesh Pokhriyal "Nishank"); MHRD renamed Ministry of Education | GER **50% by 2035**; **HECI** with 4 verticals (NHERC, NAC, HEGC, GEC); MERU; ABC; multiple entry and exit; M.Phil ends; 6% of GDP |
+| 2021 | **ABC**; SWAYAM credit cap 40%; NIPUN Bharat | |
+| 2022 ★ | **CUET**; dual degrees; Ph.D. Regulations 2022; **Professor of Practice**; four-year UG framework | Ph.D. entry: 4-year UG with 75%, or a master's with 55% |
+| 2023 ★ | **ANRF Act** (in force 5 Feb 2024; the PM chairs it); **NCrF**; APAAR; foreign-campus regulations; student-grievance regulations | 1 credit = 30 hours; Ph.D. = level 8; "One Nation, One Student ID" |
+| 2024 | Public Examinations (Prevention of Unfair Means) Act; PM-Vidyalaxmi | Law against cheating in exams; education loans without collateral |
+| 2025 ★ | **ONOS** (Jan); draft UGC Regulations 2025 (teachers, VC selection); **Viksit Bharat Shiksha Adhishthan (VBSA) Bill** (15 Dec) | VBSA: one regulator in place of the **UGC, AICTE and NCTE**, with three councils: Viniyaman (regulation), Manak (standards), Gunvatta (accreditation). It is the legal form of the NEP idea of HECI. |
+| 2026 | UGC equity regulations (13 Jan), stayed by the Supreme Court (29 Jan); NAAC binary model being rolled out | (check before the exam) |
+
+**Exam traps**
+- **K. Radhakrishnan** (2023–24) is not **S. Radhakrishnan** (1948).
+- **D. Swaminathan** (AICTE, 1994) is not **M. S. Swaminathan** (agriculture, Unit 9).
+- **Yash Pal 1993** = school load. **Yash Pal 2009** = higher education.
+- Yash Pal (2009) and Kasturirangan (2019) were both scientists. Do not swap them.
+- Three UGC pay committees, in order: **Rastogi 1997 → Chadha 2008 → Chauhan 2016**.
+
+**How NTA asks it:** a sequence such as Mudaliar 1952 → Kothari 1964 → Gnanam 1987 → NKC 2005 → Yash Pal 2009; match the chair to the committee (Pitroda–NKC, Yash Pal–renovation, Kasturirangan–NEP, Mashelkar–NIT, Raghavan–ragging, Chavan–values).
+
 ---
 
 ## 3. Oriental, conventional and non-conventional learning programmes
